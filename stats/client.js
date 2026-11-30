@@ -5,8 +5,12 @@
 // No cookies, storage, IDs or fingerprinting. What has been clicked is
 // remembered in memory only, until the page is left. Nothing here delays or
 // blocks a link: without this file the pages work exactly the same.
-import { inTikTok } from "../tiktok/detect.js";
-import { PAGES, TIKTOK_APP_STORE, appStoreUrl, carriedSource, pageForPath, resolveSource } from "./catalog.js";
+//
+// After any change in stats/ or tiktok/, run: node tools/script-version.mjs
+// When deploying, never open a new ?v= address until every page asks for it, or
+// Cloudflare may keep the old file under it.
+import { inTikTok } from "../tiktok/detect.js?v=3a910513";
+import { PAGES, TIKTOK_APP_STORE, appStoreUrl, carriedSource, pageForPath, resolveSource } from "./catalog.js?v=3a910513";
 
 const HOST = "cuesic.com"; // not localhost, previews or copies of the site
 const REPEAT_MS = 1000; // a double tap is one click

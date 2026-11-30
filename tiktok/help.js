@@ -2,7 +2,7 @@
 // on 30 Nov 2026), so a tap on an App Store link there also shows how to get to
 // it. The link itself is left alone, in case TikTok starts opening it. Nothing
 // happens in any other browser. Works without the website statistics.
-import { inTikTok } from "./detect.js";
+import { inTikTok } from "./detect.js?v=3a910513";
 
 const STYLE = `
   .tt-help {
