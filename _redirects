@@ -1,0 +1,26 @@
+# Short links for the social media bios. Each adds its account's tag, so visits
+# and taps are counted under that bio (tags: BIO_TAGS in stats/catalog.js).
+# Never remove or reuse one: it may still be in a bio. 302, not 301, so browsers
+# don't remember the destination. Each needs a line with and without the slash.
+
+# Music accounts and LinkedIn
+/ig /links/?from=ig-cuesicmusic 302
+/ig/ /links/?from=ig-cuesicmusic 302
+/tt /links/?from=tt-cuesic 302
+/tt/ /links/?from=tt-cuesic 302
+/yt /links/?from=yt-cuesicmusic 302
+/yt/ /links/?from=yt-cuesicmusic 302
+/th /links/?from=th-cuesicmusic 302
+/th/ /links/?from=th-cuesicmusic 302
+/li /links/?from=li-cuesic 302
+/li/ /links/?from=li-cuesic 302
+
+# App accounts
+/app/ig /applinks/?from=ig-thecuesicapp 302
+/app/ig/ /applinks/?from=ig-thecuesicapp 302
+/app/tt /applinks/?from=tt-thecuesicapp 302
+/app/tt/ /applinks/?from=tt-thecuesicapp 302
+/app/yt /applinks/?from=yt-cuesicapp 302
+/app/yt/ /applinks/?from=yt-cuesicapp 302
+/app/th /applinks/?from=th-thecuesicapp 302
+/app/th/ /applinks/?from=th-thecuesicapp 302

@@ -218,3 +218,16 @@ test("the answer doesn't wait for the database", async () => {
 test("the same request sent twice is counted twice: there is no ID to tell them apart", async () => {
   assert.equal((await send(request(VIEW))).calls.length + (await send(request(VIEW))).calls.length, 2);
 });
+
+test("every bio tag has a short link, with and without a slash, to its own page", () => {
+  const rules = readFileSync(new URL("../_redirects", import.meta.url), "utf8")
+    .split("\n").filter((l) => l && !l.startsWith("#")).map((l) => l.split(/\s+/));
+  const expected = Object.keys(BIO_TAGS).flatMap((tag) => {
+    const [network, account] = tag.split("-");
+    const isApp = account.endsWith("app");
+    const short = `${isApp ? "/app" : ""}/${network}`;
+    return [short, `${short}/`].map((from) => [from, `/${isApp ? "applinks" : "links"}/?from=${tag}`, "302"]);
+  });
+  assert.deepEqual(rules.toSorted(), expected.toSorted());
+  for (const [from] of rules) assert.equal(pageForPath(from), null);
+});
