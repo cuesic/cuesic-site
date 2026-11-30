@@ -9,7 +9,7 @@ const EVENTS = [
     date: "2025-12-13T13:00",
     venue: "Haraz Coffee House",
     city: "New Brunswick, NJ",
-    link: "https://www.flite.city/e/haraz-coffee-house-dj-pop-up-001",
+    link: "",
     flyer: "assets/HarazCoffeeFlyer1.png",
     description: "Cuesic is bringing the energy to Haraz Coffee House for New Brunswick's first ever Coffee Shop DJ Pop-Up!\n\nCome enjoy fresh music, good vibes, and your favorite drinks right here in your own city!\n\nWhy go to NYC or Philly for a Coffee Rave when we are bringing it right to YOU!?!\n\n Grab your <strong class=\"brand-strong\">FREE</strong> ticket and enjoy <strong class=\"brand-strong\">15% off</strong> all your purchases when you show your QR code at checkout!"
   },
@@ -18,7 +18,7 @@ const EVENTS = [
     date: "2026-02-12T22:00",
     venue: "Fat Cactus",
     city: "New Brunswick, NJ",
-    link: "https://flite.city/e/galentines-day-bites-and-beats-001",
+    link: "",
     flyer: "assets/FatCactusFlyerOnline.png",
     description: "Cuesic is bringing the energy to Fat Cactus Cantina for a night of great music, great food and great drinks!\n\nCome enjoy fresh music, good vibes, and your favorite Mexican food and drinks right here in your own city!\n\nWhy go to NYC or Philly for an EDM event when we are bringing it right to YOU!?!\n\nGrab your <strong style=\"color: #cb6ce6\">FREE</strong> ticket and enjoy <strong style=\"color: #cb6ce6\">20% off ALL</strong> your purchases when you show your valid RUID at checkout!"
   },
