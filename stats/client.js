@@ -5,7 +5,8 @@
 // No cookies, storage, IDs or fingerprinting. What has been clicked is
 // remembered in memory only, until the page is left. Nothing here delays or
 // blocks a link: without this file the pages work exactly the same.
-import { appStoreUrl, carriedSource, pageForPath, resolveSource } from "./catalog.js";
+import { inTikTok } from "../tiktok/detect.js";
+import { PAGES, TIKTOK_APP_STORE, appStoreUrl, carriedSource, pageForPath, resolveSource } from "./catalog.js";
 
 const HOST = "cuesic.com"; // not localhost, previews or copies of the site
 const REPEAT_MS = 1000; // a double tap is one click
@@ -32,7 +33,9 @@ function start() {
   const source = resolveSource({ from, ref, internal });
   // A reload, or Back to a page the browser didn't keep, is another page view, not another visit.
   const arrival = performance.getEntriesByType?.("navigation")[0]?.type ?? "navigate";
-  const visit = !internal && arrival === "navigate";
+  // So is TikTok's "Open in browser" after the message from tiktok/help.js, which adds again=1.
+  const visit = !internal && arrival === "navigate" && params.get("again") !== "1";
+  const splitAppStore = inTikTok(navigator.userAgent) && PAGES[page].links.includes(TIKTOK_APP_STORE);
 
   const send = (event) => {
     try {
@@ -60,7 +63,7 @@ function start() {
       if (e.type === "auxclick" && e.button !== 1) return; // middle click opens a tab; right click doesn't
       const a = e.target.closest?.("a[href]");
       if (!a) return;
-      const id = a.dataset.stat;
+      const id = splitAppStore && a.dataset.stat === "app-store" ? TIKTOK_APP_STORE : a.dataset.stat;
       if (id) {
         const now = Date.now();
         const before = lastClick.get(id);

@@ -44,11 +44,14 @@ export const SOURCES = Object.fromEntries(
 
 const SOCIAL = ["instagram-cuesic", "tiktok-cuesic", "linkedin-cuesic"];
 
+/** An App Store button tapped inside TikTok on iPhone or iPad, where it may not open. Not in the HTML: client.js swaps it in. */
+export const TIKTOK_APP_STORE = "app-store-tiktok";
+
 /** Each counted page: its path (without .html or a trailing slash) and its link IDs. */
 export const PAGES = {
-  links: { path: "/links", links: ["app-store", "spotify", "instagram-cuesic", "tiktok-cuesic", "youtube-cuesic", "threads-cuesic",
+  links: { path: "/links", links: ["app-store", TIKTOK_APP_STORE, "spotify", "instagram-cuesic", "tiktok-cuesic", "youtube-cuesic", "threads-cuesic",
     "linkedin-cuesic", "website", "email-partnership", "footer-website", "soundcloud"] },
-  applinks: { path: "/applinks", links: ["app-store", "instagram-app", "tiktok-app", "youtube-app", "threads-app",
+  applinks: { path: "/applinks", links: ["app-store", TIKTOK_APP_STORE, "instagram-app", "tiktok-app", "youtube-app", "threads-app",
     "email-partnership", "email-app", "reviews", "footer-app-page"] },
   home: { path: "/", links: ["app-store-nav", "app-store", "learn-more", "spotify", "card-app", "card-entertainment", "card-av", "event-ticket"] },
   app: { path: "/app", links: ["app-store-nav", "app-store", "review-card", "reviews", "email-partnership", "email-app", ...SOCIAL] },

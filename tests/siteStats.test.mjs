@@ -2,9 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { APPLE_PROVIDER_TOKEN, BIO_TAGS, PAGES, SOURCES, appStoreUrl, carriedSource, pageForPath, referrerSource, resolveSource } from "../stats/catalog.js";
+import { TIKTOK_APP_STORE, APPLE_PROVIDER_TOKEN, BIO_TAGS, PAGES, SOURCES, appStoreUrl, carriedSource, pageForPath, referrerSource, resolveSource } from "../stats/catalog.js";
 import { MAX_BODY_BYTES, isBot, optedOut, parseEvent } from "../functions/_lib/siteStats.js";
 import { onRequest } from "../functions/stats/event.js";
+import { inTikTok } from "../tiktok/detect.js";
 
 const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Instagram 350.0";
 const ENV = { SUPABASE_URL: "https://x.supabase.co/", SUPABASE_ANON_KEY: "anon", WEBSITE_STATS_SECRET: "s3cret" };
@@ -97,7 +98,7 @@ test("every page loads the script once, and its link IDs are exactly the allowli
   assert.deepEqual(Object.keys(FILES).sort(), Object.keys(PAGES).sort());
   for (const [page, files] of Object.entries(FILES)) for (const f of files) {
     assert.equal(html(f).split('<script type="module" src="/stats/client.js"></script>').length, 2, f);
-    assert.deepEqual(ids(f), [...PAGES[page].links].sort(), f);
+    assert.deepEqual(ids(f), PAGES[page].links.filter((l) => l !== TIKTOK_APP_STORE).sort(), f);
   }
 });
 
@@ -230,4 +231,22 @@ test("every bio tag has a short link, with and without a slash, to its own page"
   });
   assert.deepEqual(rules.toSorted(), expected.toSorted());
   for (const [from] of rules) assert.equal(pageForPath(from), null);
+});
+
+test("TikTok's browser is recognised on iPhone and iPad only; other apps and browsers never are", () => {
+  const ios = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
+  for (const end of ["musical_ly_37.1.0 JsSdk/2.0 NetType/WIFI Channel/App Store ByteLocale/en BytedanceWebview/d8a21c6", "trill_370100 BytedanceWebview/d8a21c6", "TikTok 41.0.0"])
+    assert.equal(inTikTok(`${ios} ${end}`), true, end);
+  for (const ua of [UA, ios, `${ios} Version/18.0 Safari/604.1`, "Mozilla/5.0 (Linux; Android 15) Chrome/140.0 Mobile Safari/537.36 musical_ly_2023 BytedanceWebview/d8a21c6", "", undefined])
+    assert.equal(inTikTok(ua), false, String(ua));
+});
+
+test("the TikTok message is on the two bio pages only", () => {
+  for (const [f, want] of [["links/index.html", 1], ["applinks/index.html", 1], ["index.html", 0], ["app/index.html", 0]])
+    assert.equal(html(f).split('src="/tiktok/help.js"').length - 1, want, f);
+});
+
+test("an App Store tap inside TikTok is its own link, on the two bio pages only", () => {
+  for (const p of ["links", "applinks"]) assert.equal(parseEvent({ k: "click", p, l: "app-store-tiktok" }).link, "app-store-tiktok");
+  for (const p of ["home", "app"]) assert.equal(parseEvent({ k: "click", p, l: "app-store-tiktok" }), null);
 });
