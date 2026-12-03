@@ -230,8 +230,12 @@ test("every bio tag has a short link, with and without a slash, to its own page"
     const short = `${isApp ? "/app" : ""}/${network}`;
     return [short, `${short}/`].map((from) => [from, `/${isApp ? "applinks" : "links"}/?from=${tag}`, "302"]);
   });
-  assert.deepEqual(rules.toSorted(), expected.toSorted());
-  for (const [from] of rules) assert.equal(pageForPath(from), null);
+  // Cuesic AV is hidden (3 Dec 2026): its page goes to the home page.
+  const hidden = ["/av", "/av/", "/av.html"].map((from) => [from, "/", "302"]);
+  const bio = rules.filter(([, to]) => to !== "/");
+  assert.deepEqual(rules.filter(([, to]) => to === "/").toSorted(), hidden.toSorted());
+  assert.deepEqual(bio.toSorted(), expected.toSorted());
+  for (const [from] of bio) assert.equal(pageForPath(from), null);
 });
 
 test("TikTok's browser is recognised on iPhone and iPad only; other apps and browsers never are", () => {

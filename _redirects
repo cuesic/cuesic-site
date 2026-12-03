@@ -24,3 +24,9 @@
 /app/yt/ /applinks/?from=yt-cuesicapp 302
 /app/th /applinks/?from=th-thecuesicapp 302
 /app/th/ /applinks/?from=th-thecuesicapp 302
+
+# Cuesic AV is hidden (3 Dec 2026, family decision). av.html stays in the repo;
+# these send anyone who reaches it to the home page instead. Remove to restore.
+/av / 302
+/av/ / 302
+/av.html / 302

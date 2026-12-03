@@ -536,6 +536,8 @@ html.scrolled .nav{
   height:2px; background:rgba(203,108,230,.35);
   transform:scaleX(var(--p,1));
 }
+/* Two cards (Cuesic AV hidden): the line runs between their centres. */
+.org-children--two::before{ left:calc(25% - 6px); right:calc(25% - 6px); }
 .org-child{
   display:flex; flex-direction:column; align-items:center;
   opacity:var(--p,1);
